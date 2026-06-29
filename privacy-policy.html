@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — WL: WhatsApp Work/Life</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f9fafb;
+      color: #1f2937;
+      line-height: 1.7;
+      padding: 48px 24px 80px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid #e5e7eb;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 32px;
+    }
+
+    .pip { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+    .pip--work     { background: #3b82f6; }
+    .pip--personal { background: #22c55e; }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #6b7280;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .card ul {
+      margin-top: 10px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .card ul li {
+      font-size: 14px;
+      color: #374151;
+      padding: 4px 0 4px 20px;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d1d5db;
+    }
+
+    .highlight {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .highlight h2 { color: #15803d; }
+
+    .highlight ul li::before { background: #22c55e; }
+
+    .permissions {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+
+    .permissions h2 { color: #1d4ed8; }
+
+    .footer {
+      margin-top: 48px;
+      font-size: 13px;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    .footer a { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="badge">
+      <span class="pip pip--work"></span>
+      <span class="pip pip--personal"></span>
+      WL — WhatsApp Work/Life
+    </div>
+
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Last updated: June 2026</p>
+
+    <div class="card highlight">
+      <h2>The short version</h2>
+      <p>WL collects nothing. Zero. Everything stays on your device. We have no servers, no accounts, and no way to see anything about you or your chats.</p>
+    </div>
+
+    <div class="card">
+      <h2>What WL does NOT collect</h2>
+      <ul>
+        <li>Your messages or message content</li>
+        <li>Your contacts or phone number</li>
+        <li>Which chats you have or who you talk to</li>
+        <li>Your name, email, or any personal information</li>
+        <li>Usage data, analytics, or telemetry of any kind</li>
+        <li>Browsing history or activity outside WhatsApp Web</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>What WL stores locally on your device</h2>
+      <p>WL saves two things to your browser's local storage — and only to your browser:</p>
+      <ul>
+        <li>Your current mode (Work or Personal)</li>
+        <li>The names of chats you have tagged as Work or Personal</li>
+      </ul>
+      <p style="margin-top: 12px;">This data never leaves your device. It is stored using Chrome's <code>storage.local</code> API, which is sandboxed to the extension on your machine only.</p>
+    </div>
+
+    <div class="card permissions">
+      <h2>Permissions explained</h2>
+      <ul>
+        <li><strong>storage</strong> — to save your tags and mode locally on your device</li>
+        <li><strong>web.whatsapp.com access</strong> — to inject the mode toggle button and apply visual treatment to the chat list</li>
+      </ul>
+      <p style="margin-top: 12px;">No other permissions are requested. WL does not request access to your tabs, browsing history, cookies, network traffic, or any other data.</p>
+    </div>
+
+    <div class="card">
+      <h2>No servers. No third parties.</h2>
+      <p>WL makes zero network requests. There are no servers, no databases, no third-party SDKs, no analytics libraries, and no cloud services of any kind involved in running this extension.</p>
+    </div>
+
+    <div class="card">
+      <h2>Open source</h2>
+      <p>WL is open source. You can read every line of code and verify exactly what it does. If anything in this policy ever contradicted the source code, the source code would be the truth.</p>
+    </div>
+
+    <div class="card">
+      <h2>Changes to this policy</h2>
+      <p>If we ever change what data the extension accesses (which would only happen to add a feature you opt into), we will update this page and bump the extension version with a clear changelog note.</p>
+    </div>
+
+    <div class="footer">
+      <p>WL — WhatsApp Work/Life &nbsp;·&nbsp; <a href="#">View source on GitHub</a></p>
+    </div>
+
+  </div>
+</body>
+</html>

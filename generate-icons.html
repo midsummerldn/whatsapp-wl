@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  Open this file in a browser to generate the 3 PNG icons the extension needs.
+  Click each button to download the file, then place it in the /icons/ folder.
+-->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>WL Icon Generator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 32px; background: #f9fafb; }
+    h2 { color: #1f2937; }
+    .row { display: flex; gap: 32px; align-items: flex-end; margin-top: 24px; }
+    canvas { border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    button {
+      display: block; margin-top: 10px; padding: 8px 16px;
+      background: #3b82f6; color: #fff; border: none; border-radius: 6px;
+      cursor: pointer; font-size: 13px;
+    }
+    button:hover { background: #1d4ed8; }
+    p { color: #6b7280; font-size: 13px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h2>WL Extension — Icon Generator</h2>
+  <p>Click each button to download the icon. Place them in the <code>icons/</code> folder.</p>
+  <div class="row" id="canvases"></div>
+
+  <script>
+    const sizes = [16, 48, 128];
+
+    sizes.forEach(size => {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const r = size * 0.14;
+
+      // Background: clean white-ish circle
+      ctx.fillStyle = '#1f2937';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, r);
+      ctx.fill();
+
+      // Two stacked bars — work (blue, top) and personal (green, bottom)
+      const barH = size * 0.18;
+      const barW = size * 0.58;
+      const barX = (size - barW) / 2;
+      const gap  = size * 0.08;
+      const totalH = barH * 2 + gap;
+      const startY = (size - totalH) / 2;
+
+      // Work bar (blue)
+      ctx.fillStyle = '#3b82f6';
+      ctx.beginPath();
+      ctx.roundRect(barX, startY, barW, barH, barH / 2);
+      ctx.fill();
+
+      // Personal bar (green)
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath();
+      ctx.roundRect(barX, startY + barH + gap, barW, barH, barH / 2);
+      ctx.fill();
+
+      const wrapper = document.createElement('div');
+      const label = document.createElement('div');
+      label.textContent = `${size}×${size}`;
+      label.style.cssText = 'font-size:12px;color:#6b7280;text-align:center;margin-bottom:6px';
+
+      const btn = document.createElement('button');
+      btn.textContent = `Download icon${size}.png`;
+      btn.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.download = `icon${size}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      });
+
+      wrapper.appendChild(label);
+      wrapper.appendChild(canvas);
+      wrapper.appendChild(btn);
+      document.getElementById('canvases').appendChild(wrapper);
+    });
+  </script>
+</body>
+</html>
